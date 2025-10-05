@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: telegram-tax-bot
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: USE_WEBHOOK
+        value: "1"
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: DATA_FILE
+        value: "submissions.csv"
